@@ -1,204 +1,141 @@
-// =========================================================
-// Smooth reveal animation when sections enter the screen
-// =========================================================
-
-const sections = document.querySelectorAll("section");
-
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
-        });
-    },
-    {
-        threshold: 0.15
-    }
-);
-
-sections.forEach((section) => {
-
-    section.style.opacity = "0";
-    section.style.transform = "translateY(30px)";
-    section.style.transition = "all 0.8s ease";
-
-    observer.observe(section);
-
+// Progressive enhancements. Content and links live in the static HTML.
+document.documentElement.classList.add('js');
+const header = document.querySelector('.site-header');
+const menu = header.querySelector('.menu');
+const nav = header.querySelector('nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open) nav.querySelector('a').focus({preventScroll:true});
 });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+header.addEventListener('focusout', e => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
+});
+const small = matchMedia('(max-width: 950px)');
+small.addEventListener('change', () => setMenu(false));
 
-
-// =========================================================
-// Prototype image slideshow — canvas-based.
-//
-// Drawing an already-decoded image onto a canvas with
-// drawImage() is synchronous, so there's no window where a
-// half-resampled frame can show (which is what was happening
-// with a plain <img src=...> swap, especially on high-contrast
-// photos).
-// =========================================================
-
-const prototypeImages = [
-    "assets/id-badge-front.jpeg",
-    "assets/id-badge-back.jpeg",
-    "assets/id-badge-top.jpeg"
-];
-
-const canvas = document.getElementById("prototypeCanvas");
-const card = document.querySelector(".prototype-card");
-const ctx = canvas ? canvas.getContext("2d") : null;
-
-const decodedImages = []; // fully-decoded HTMLImageElements, same order as prototypeImages
-let currentImage = 0;
-let slideshow;
-
-if (!canvas) {
-    console.warn(
-        'Prototype slideshow: no element with id="prototypeCanvas" found. ' +
-        "Check that your <canvas> tag's id matches exactly (case-sensitive)."
-    );
+const sections = [...nav.querySelectorAll('a')].map(link => ({
+  link, section: document.querySelector(link.hash)
+})).filter(item => item.section);
+function scrollState() {
+  header.classList.toggle('scrolled', scrollY > 8);
+  if (!sections.length) return;
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = null;
+  for (const {link, section} of sections) {
+    if (bottom || section.getBoundingClientRect().top <= header.offsetHeight + 60) active = link;
+  }
+  for (const {link} of sections) {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
-if (!card) {
-    console.warn(
-        'Prototype slideshow: no element with class="prototype-card" found.'
-    );
-}
+window.addEventListener('scroll', scrollState, {passive:true});
+window.addEventListener('resize', scrollState);
+scrollState();
+document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
-// Force the sizing/appearance in JS so this doesn't silently break
-// if the CSS rule for ".prototype-card canvas" is missing or wrong.
-function ensureCanvasStyle() {
-    if (!canvas) return;
-    canvas.style.display = "block";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    if (!canvas.style.transition) {
-        canvas.style.transition = "opacity 0.3s ease";
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const appear = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('waiting');
+        appear.unobserve(entry.target);
+      }
     }
-}
-
-function sizeCanvasToBox() {
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return; // not laid out yet
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-}
-
-// Draws `img` into the canvas using the same crop math as CSS object-fit: cover.
-function drawCover(img) {
-    if (!ctx || !canvas.width || !canvas.height || !img) return;
-
-    const canvasRatio = canvas.width / canvas.height;
-    const imgRatio = img.width / img.height;
-
-    let sx, sy, sw, sh;
-
-    if (imgRatio > canvasRatio) {
-        // image is relatively wider than the box -> crop left/right
-        sh = img.height;
-        sw = sh * canvasRatio;
-        sy = 0;
-        sx = (img.width - sw) / 2;
-    } else {
-        // image is relatively taller than the box -> crop top/bottom
-        sw = img.width;
-        sh = sw / canvasRatio;
-        sx = 0;
-        sy = (img.height - sh) / 2;
+  }, {rootMargin:'0px 0px 40px'});
+  for (const item of document.querySelectorAll('.reveal')) {
+    if (item.getBoundingClientRect().top > innerHeight) {
+      item.classList.add('ready', 'waiting');
+      appear.observe(item);
+      item.addEventListener('focusin', () => item.classList.remove('waiting'), {once:true});
     }
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+  }
 }
 
-function redrawCurrent() {
-    sizeCanvasToBox();
-    drawCover(decodedImages[currentImage]);
-}
-
-async function preloadAndDecode(src) {
-    const img = new Image();
-    img.src = src;
+const stage = document.querySelector('.stage');
+if (stage) {
+  const desktop = matchMedia('(min-width: 761px) and (pointer:fine)');
+  let stop, loading = false;
+  async function enableGearbox() {
+    if (!desktop.matches || reduced.matches || navigator.connection?.saveData) {
+      stop?.();
+      stop = undefined;
+      return;
+    }
+    if (stop || loading || !window.WebGL2RenderingContext || !window.IntersectionObserver) return;
+    loading = true;
     try {
-        await img.decode();
-    } catch (e) {
-        // decode() can reject on older browsers/network hiccups; the
-        // image is still usable, just without the guarantee.
+      const {mount} = await import('./assets/gearbox.js');
+      if (desktop.matches && !reduced.matches) stop = mount(stage);
+    } catch {
+      // The static render stays visible if WebGL or the module is unavailable.
+      stage.classList.remove('live');
+    } finally {
+      loading = false;
     }
-    return img;
+  }
+  desktop.addEventListener('change', enableGearbox);
+  reduced.addEventListener('change', enableGearbox);
+  enableGearbox();
 }
 
-function changePrototype() {
-    if (!canvas || decodedImages.length === 0) return;
-
-    canvas.style.opacity = 0;
-
-    setTimeout(() => {
-        currentImage = (currentImage + 1) % decodedImages.length;
-        drawCover(decodedImages[currentImage]); // synchronous, already decoded
-        canvas.style.opacity = 1;
-    }, 300);
+// Only project pages with an actual model need this optional dependency.
+const model = document.querySelector('model-viewer');
+if (model && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    import('https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js')
+      .catch(() => { model.hidden = true; });
+  }, {rootMargin:'300px'});
+  model.addEventListener('error', () => { model.hidden = true; });
+  observer.observe(model.closest('.model'));
 }
 
-async function initPrototypeSlideshow() {
-    if (!canvas) return;
-
-    ensureCanvasStyle();
-
-    const loaded = await Promise.all(prototypeImages.map(preloadAndDecode));
-    decodedImages.push(...loaded);
-
-    // Watch the container's actual rendered size rather than sizing
-    // once at load — this is what makes it correct regardless of
-    // when layout/fonts/CSS finish settling.
-    if (window.ResizeObserver && card) {
-        const ro = new ResizeObserver(() => redrawCurrent());
-        ro.observe(card);
-    } else {
-        // Fallback for very old browsers.
-        window.addEventListener("resize", redrawCurrent);
-        redrawCurrent();
-    }
-
-    slideshow = setInterval(changePrototype, 3500);
-
-    if (card) {
-        card.addEventListener("mouseenter", () => clearInterval(slideshow));
-        card.addEventListener("mouseleave", () => {
-            slideshow = setInterval(changePrototype, 3500);
-        });
-    }
+const dialog = document.querySelector('dialog');
+if (dialog?.showModal) {
+  const images = [...document.querySelectorAll('.open-image')];
+  const image = dialog.querySelector('img');
+  let current = 0;
+  function show(index) {
+    current = (index + images.length) % images.length;
+    const source = images[current];
+    image.src = source.href;
+    image.alt = source.querySelector('img').alt;
+    dialog.querySelector('figcaption').textContent = (current + 1) + ' / ' + images.length + '  —  ' + image.alt;
+  }
+  images.forEach((link, index) => link.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    show(index);
+    dialog.showModal();
+  }));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelectorAll('[data-step]').forEach(button => {
+    button.hidden = images.length < 2;
+    button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target.classList.contains('lightbox')) dialog.close();
+  });
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    const prototypeImages = [
-        "assets/id-badge-front.jpeg",
-        "assets/id-badge-back.jpeg",
-        "assets/id-badge-top.jpeg"
-    ];
-
-    let currentIndex = 0;
-    let isTransitioning = false;
-    const imgElement = document.getElementById("prototypeImage");
-
-    if (imgElement) {
-        setInterval(() => {
-            if (isTransitioning) return;
-
-            isTransitioning = true;
-            imgElement.style.opacity = "0";
-
-            setTimeout(() => {
-                currentIndex = (currentIndex + 1) % prototypeImages.length;
-                imgElement.src = prototypeImages[currentIndex];
-                imgElement.style.opacity = "1";
-                isTransitioning = false;
-            }, 700);
-        }, 5000);
-    }
-});
-
-
-console.log("Ilyan Allana Portfolio Loaded");
