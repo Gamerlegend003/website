@@ -83,8 +83,8 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .intro h1 {white-space:nowrap;line-height:1.03}
 .title {font-family:var(--heading);font-size:clamp(22px,2.05vw,33px);color:#ececef;letter-spacing:-.038em;line-height:1.32;font-weight:500}
 .university {font-size:clamp(18px,1.46vw,23px);line-height:1.45;letter-spacing:-.018em;margin-top:5px;color:var(--muted)}
-.tagline {font-size:clamp(23px,1.96vw,30px);margin-top:clamp(35px,4.9vh,56px);letter-spacing:-.036em;color:#ebebee;font-weight:500}
-.description {font-size:clamp(16px,1.23vw,19px);max-width:29em;line-height:1.68;margin-top:15px;letter-spacing:-.012em}
+.tagline {font-size:clamp(23px,1.96vw,30px);margin-top:clamp(30px,4.2vh,48px);letter-spacing:-.036em;color:#ebebee;font-weight:500}
+.intro .actions {margin-top:30px}
 .scroll,.stage figcaption {position:absolute;bottom:37px;min-height:40px;display:flex;align-items:center;gap:12px}
 .scroll,.figure-name,.eyebrow,.status,.sketch span {font:400 11px/1.45 var(--mono);color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
 .scroll {left:0}
@@ -118,6 +118,11 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .round .play,.paused .pause {display:none}
 .paused .play {display:block;fill:currentColor}
 
+/* Number the main content sections in document order. */
+main {counter-reset:section}
+.block {counter-increment:section}
+.eyebrow.section-label::before {content:counter(section,decimal-leading-zero);width:auto;height:auto;background:none;color:var(--soft);padding-right:12px;border-right:1px solid #575b62}
+
 /* Selected work */
 .block {padding:clamp(84px,8vw,136px) 0;border-top:1px solid #ffffff15}
 .block:nth-child(even) {background:#141517}
@@ -127,8 +132,7 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .card {display:grid;grid-template-columns:33% 1fr;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:transform .3s,border-color .3s,box-shadow .3s}
 .card.featured {grid-template-columns:1fr;grid-template-rows:1fr auto;grid-row:span 2}
 .card:only-child {grid-column:1/-1}
-.card:not(:has(.visual)),.project-intro:not(:has(.visual)) {grid-template: auto / 1fr}
-.card:not(:has(.visual)) .card-body {grid-column:1/-1}
+.bento .card:not(:has(.visual)),.project-intro:not(:has(.visual)) {grid-template:auto / 1fr}
 .project-intro:not(:has(.visual)) {max-width:700px}
 .card-body {padding:clamp(22px,2.1vw,38px);align-self:center}
 .card h3 {display:flex;align-items:start;justify-content:space-between;gap:10px;margin:17px 0 8px;font-size:clamp(22px,1.7vw,28px)}
@@ -136,7 +140,11 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .card h3 .icon {width:21px;height:21px;margin-top:2px}
 .featured h3 {font-size:clamp(32px,2.8vw,46px)}
 .card-body p {font-size:14px;line-height:1.6}
-.card-body .role {font-weight:530;color:#e3e4e6}
+.card-body .role {font-weight:650;color:#f0f1f3}
+.card-body .context {color:#bdc0c7;font-size:13px}
+.card-body .context+.role {margin-top:4px}
+.card-body .result {font-size:13px;font-weight:550}
+.card-body .tags {margin-top:17px}
 .role span {color:var(--muted);font-weight:400}
 .card-body p+p {margin-top:12px}
 .featured .card-body p {font-size:16px}
@@ -157,6 +165,7 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .featured .visual img {padding:22px}
 .featured .photo img {padding:0}
 .photo img {object-position:50% 55%}
+.card .photo img {object-fit:contain;background:#aeb0ae}
 
 /* Education and timeline */
 .split {display:grid;grid-template-columns:1.08fr 1fr;gap:10%}
@@ -179,15 +188,21 @@ dd {font:500 clamp(20px,2vw,30px)/1.25 var(--heading);margin-top:6px;letter-spac
 .timeline .text-link,.notes .text-link {margin-top:20px}
 
 /* Skills, credentials, contact */
-.toolkit {display:grid;grid-template-columns:.78fr 1fr 1.12fr 1.12fr;gap:3%}
+.toolkit {display:grid;grid-template-columns:.8fr 1.2fr;gap:34px 7%}
+.toolkit>div {padding-top:22px;border-top:1px solid var(--line)}
 .toolkit h3,.certs h3 {font-size:clamp(18px,1.48vw,23px);line-height:1.34;letter-spacing:-.025em}
 .toolkit h3 {margin-bottom:20px}
-.skills {color:var(--muted);font-size:15px}
-.skills li+li {margin-top:7px}
+.skills {display:grid;gap:7px 20px;color:var(--muted);font-size:15px}
+@media (min-width:1000px) {
+  .skills:has(li:nth-child(8)) {grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1300px) {
+  .skills:has(li:nth-child(5)) {grid-template-columns:repeat(2,1fr)}
+}
 .developing {margin-top:50px;border-top:1px solid var(--line);padding-top:36px}
 .certs {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-rows:1fr}
-.certs article {border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:clamp(22px,2.2vw,36px);display:flex;align-items:start;flex-direction:column;min-height:210px}
-.certs h3 {margin:11px 0 28px}
+.certs article {border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:clamp(20px,1.8vw,28px);display:flex;align-items:start;flex-direction:column;min-height:176px}
+.certs h3 {margin:9px 0 19px}
 .certs .text-link {margin-top:auto;font-size:13px}
 #contact {background:radial-gradient(ellipse 60% 120% at 70% 110%,#1e2025,transparent),var(--bg)}
 #contact h2 {margin-bottom:16px;font-size:clamp(44px,5.3vw,84px)}
@@ -204,13 +219,44 @@ footer .text-link {margin-left:auto}
 .project-intro {display:grid;grid-template-columns:1fr 45%;gap:7%;align-items:center;margin:65px 0 78px}
 .project-intro h1 {font-size:clamp(52px,5.6vw,90px);line-height:1.05;letter-spacing:-.063em;margin:22px 0}
 .organization {font:500 clamp(20px,1.7vw,27px)/1.35 var(--heading);letter-spacing:-.03em;color:#e6e7e9}
-.project-intro .role {margin:6px 0 25px}
-.result {color:#e3e6ec;padding-left:14px;border-left:2px solid #82858b;font-size:15px;font-weight:500;margin-top:24px}
+.project-intro .role {margin:9px 0 23px;font-weight:580;color:#e3e4e6}
+.project-intro .role span {display:inline-block}
+.result {color:#f1f2f4;padding-left:14px;border-left:2px solid #acb1ba;font-size:17px;font-weight:600;margin-top:24px}
 .project-intro .visual {aspect-ratio:1.17;border-radius:16px;border:1px solid var(--line)}
 .project-intro .photo img {object-fit:contain;background:#b4b6b4}
 .detail h2 {font-size:clamp(28px,2.3vw,40px);margin-bottom:23px}
 .detail h2:not(:first-child) {margin-top:38px}
-.notes,.detail section {border-top:1px solid var(--line);padding:58px 0}
+.notes,.detail section,.detail>.media {border-top:1px solid var(--line);padding:50px 0}
+.notes>div:only-child {grid-column:1/-1;max-width:74ch}
+.highlights {display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:30px 0}
+.highlights div+div {padding-left:12%;border-left:1px solid var(--line)}
+.detail .progress {padding:34px 0 42px}
+.progress ol {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;font-size:15px}
+.progress li {position:relative;display:flex;flex-direction:column;padding:24px 18px 0 0}
+.progress li::before,.progress li::after {content:"";position:absolute;left:0;background:var(--line)}
+.progress li:not(:last-child)::before {width:100%;height:1px;top:5px}
+.progress li::after {top:1px;width:7px;height:7px;border:1px solid #777d83;border-radius:50%;background:var(--bg)}
+.progress li.complete::after {background:var(--text);border-color:var(--text)}
+.progress li[aria-current]::after {background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px #7dc8a017}
+.progress small,.iterations {font:400 12px/1.6 var(--mono);color:var(--muted);margin-top:6px}
+.progress li[aria-current] small {color:var(--green)}
+.phases {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.phases h3 {font-size:clamp(20px,1.6vw,24px);margin-bottom:16px}
+.phases .media,.phases .documents {margin:20px 0}
+.phases .gallery {grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.phases .gallery a {aspect-ratio:4/3}
+.constraints div {padding:13px 0;border-bottom:1px solid var(--line)}
+.constraints dt {font:400 13px/1.6 var(--mono)}
+.constraints dd {font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0}
+.detail .achievement {display:grid;grid-template-columns:1fr 2fr;gap:8px 5%;align-items:start}
+.achievement h2 {margin:0}
+.achievement p:last-child {grid-column:2;grid-row:1/3;margin:0;color:#e4e6eb;font-size:18px}
+.media video {display:block;width:100%;max-height:70vh;background:#0a0a0b}
+.documents {display:flex;flex-wrap:wrap;gap:18px;margin:0 0 42px}
+.documents .text-link {border-bottom:1px solid #7e8187;padding-bottom:6px}
+.gallery figcaption {font-size:14px;color:var(--muted);margin-top:10px}
+.gallery a {background:#1c1e21}
+.gallery img {object-fit:contain}
 .gallery {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .open-image {display:block;cursor:zoom-in;position:relative;overflow:hidden;border-radius:12px}
 .visual .open-image {width:100%;height:100%}
@@ -248,14 +294,12 @@ body:has(dialog[open]) {overflow:hidden}
   :root {--page:89%;--nav:76px}
   .hint {display:none}
   .hero-inner {min-height:clamp(656px,calc(100svh - var(--nav)),850px)}
-  .description {max-width:25em}
-  .toolkit {grid-template-columns:repeat(2,1fr);gap:42px}
+  .toolkit {gap:28px 5%}
   .bento {grid-template-columns:1fr 1fr}
   .card:not(.featured) {grid-template-columns:1fr;grid-template-rows:220px auto}
   .featured .visual {min-height:300px}
   .card.featured {grid-row:auto;grid-column:span 2;grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .card:not(.featured) .sketch img {padding-bottom:30px}
-  .card .photo img {object-fit:contain;background:#aeb0ae}
   .split {gap:6%}
   .education {padding-left:9%}
 }
@@ -281,7 +325,6 @@ body:has(dialog[open]) {overflow:hidden}
   .intro h1 {font-size:8vw}
   .availability {font-size:11px}
   .title {font-size:2.65vw}
-  .description {max-width:22em;font-size:15px}
   .actions {gap:10px}
   .button {padding-inline:17px;gap:9px}
   .stage figcaption {width:48%}
@@ -304,7 +347,6 @@ body:has(dialog[open]) {overflow:hidden}
   .machine {width:min(49vw,calc(100svh - 186px));min-width:min(46vw,475px)}
   .stage figcaption,.scroll {bottom:21px}
   .tagline {margin-top:30px}
-  .description {margin-top:12px}
   .intro .actions {margin-top:28px}
 }
 @media (max-width:760px) {
@@ -321,8 +363,7 @@ body:has(dialog[open]) {overflow:hidden}
   .title {font-size:clamp(18px,5.44vw,27px)}
   .university {font-size:clamp(16px,4.3vw,20px);margin-top:3px}
   .tagline {margin-top:29px;font-size:clamp(21px,5.6vw,28px)}
-  .description {font-size:clamp(15px,3.8vw,17px);max-width:29em;margin-top:11px;line-height:1.6}
-  .actions {margin-top:24px}
+  .actions,.intro .actions {margin-top:24px}
   .button:not(.nav-resume) {font-size:14px;min-height:49px}
   .stage {flex-direction:column;align-items:center;margin-top:23px}
   .machine {width:min(100%,450px);min-width:0;transform:none}
@@ -356,22 +397,35 @@ body:has(dialog[open]) {overflow:hidden}
   .project-intro {margin:40px 0}
   .project-intro h1 {font-size:clamp(44px,10.7vw,64px);margin:16px 0}
   .project-intro .visual {aspect-ratio:1.15}
-  .gallery {gap:10px}
+  .highlights {grid-template-columns:1fr;gap:14px;padding:22px 0}
+  .highlights div {display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .highlights div+div {padding-left:0;border:0}
+  .highlights dd {font-size:18px;margin:0}
+  .progress ol {display:block}
+  .progress li {padding:0 0 20px 22px}
+  .progress li::after {top:8px}
+  .progress li:not(:last-child)::before {left:4px;top:12px;width:1px;height:100%}
+  .progress li:last-child {padding-bottom:0}
+  .progress small {margin-top:1px}
+  .phases,.gallery {grid-template-columns:1fr;gap:28px}
+  .gallery img {object-fit:contain}
+  .gallery a {aspect-ratio:1.25}
+  .detail .achievement {display:block}
+  .achievement p:last-child {margin-top:12px;font-size:16px}
   .open-image .icon {bottom:8px;right:8px;width:32px;height:32px;padding:7px}
   .lightbox {position:relative;flex-wrap:wrap;align-content:center;padding:16px 12px;gap:16px}
   .lightbox figure {width:100%;order:-1}
   .lightbox img {height:58dvh}
-  .lightbox figcaption {height:44px;font-size:13px}
+  .lightbox figcaption {font-size:13px}
   [data-close] {top:12px;right:12px}
-  .notes,.detail section {padding:40px 0}
+  .notes,.detail section,.detail>.media {padding:36px 0}
   footer .wrap {gap:16px;min-height:90px}
   footer small,footer .text-link {font-size:12px}
 }
 @media (max-width:550px) {
   .certs,.toolkit {grid-template-columns:1fr}
-  .certs article {min-height:175px}
+  .certs article {min-height:152px}
   .toolkit h3 {margin-bottom:10px}
-  .toolkit>div+div {padding-top:22px;border-top:1px solid var(--line)}
   .developing {margin-top:26px;padding-top:24px}
   .toolkit {gap:22px}
   #contact .primary {width:100%}

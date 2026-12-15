@@ -6,35 +6,48 @@ export const profile = {
   title: "Mechanical Engineering Student",
   university: "Texas A&M University",
   tagline: "Design. Analyze. Build.",
-  description: "Exploring the intersection of mechanical design, manufacturing, and real-world engineering applications.",
   email: "ilyanallana@tamu.edu",
   linkedin: "https://www.linkedin.com/in/ilyanallana/",
   resume: "assets/ResumePortfolio.pdf",
   degree: "Bachelor of Science in Mechanical Engineering",
-  gpa: "4.00/4.00",
+  gpa: "4.00",
   graduation: "May 2029",
   about: [
-    "I’m a mechanical engineering student at Texas A&M University. I’ve always been curious about how things work, from the motion of a single linkage to the way parts fit together in a larger system.",
-    "I enjoy the back and forth between CAD and the shop. Building a prototype gives me a chance to see where a design works, where it catches, and what I’d change in the next version.",
-    "Through student teams and hands-on projects, I get to learn from other engineers and put classroom ideas to work."
+    "I'm a mechanical engineering student at Texas A&M University, drawn to the field by its inherent emphasis on problem-solving. I enjoy taking on challenging problems, exploring different approaches, and developing practical solutions.",
+    "My interests lie in mechanical design and manufacturing, particularly in understanding how engineering concepts translate into real-world applications.",
+    "Through hands-on projects and collaborative engineering teams, I continuously seek opportunities to expand my technical knowledge, develop new skills, and challenge myself beyond the classroom."
   ],
-  interests: ["Mechanical Design", "Manufacturing", "Product Development", "Engineering Analysis", "Prototyping"],
-  contact: "I’m always open to engineering opportunities, meaningful collaborations, and new connections."
+  interests: ["Mechanical Design", "Manufacturing", "Product Development", "Engineering Analysis", "Aerospace"],
+  contact: "I'm always open to engineering opportunities, meaningful collaborations, and new connections."
 };
 
 // The featured project uses the largest card. Set its status in the project below.
-export const featured = "valor-rocket";
+export const featured = "hiro";
 export const projects = [
   {
-    slug: "valor-rocket",
-    title: "Valor Rocket",
+    slug: "hiro",
+    title: "HIRO — Sounding Rocket",
     status: "Current Project",
-    organization: "Texas A&M Sounding Rocketry Team",
+    organization: "Texas A&M Sounding Rocketry Team — Valor Program",
     role: "Structures Subteam Member",
-    overview: "Our team is developing a solid-motor sounding rocket with a target apogee of 12,000 feet.",
-    development: "The structures team is evaluating design options for the nose cone, fins, and airframe. That work includes comparing materials, researching composite manufacturing, and planning for fabrication.",
-    contribution: "As a member of the Structures subteam, I work with teammates on structural design and material selection. I also take part in design reviews with other disciplines as we plan how to build Valor.",
-    tags: ["Structural Design", "Material Selection", "Composites", "Engineering Trade Studies"],
+    timeline: "Fall 2026 – Present",
+    summary: "Development of a sounding rocket targeting an apogee of 12,000 feet, with an onboard camera and telemetry collection for post-flight analysis.",
+    overview: "HIRO is a sounding rocket being developed by a 10-member engineering team as part of Texas A&M's Sounding Rocketry Team Valor Program. Targeting an apogee of 12,000 feet, the rocket will carry an onboard camera to capture flight footage while collecting telemetry data for post-flight analysis.",
+    development: "The project emphasizes engineering analysis, design justification, manufacturing, and testing through collaboration across four subteams: Structures, Avionics, Dynamics, and Recovery. Our team has completed the Preliminary Design Review (PDR) and is currently preparing for the Critical Design Review (CDR).",
+    contribution: "As a member of the three-person Structures subteam, I collaborate on structural design, material selection, and composite manufacturing processes. My involvement includes epoxy selection, nose cone manufacturing planning, fin attachment evaluation, fiberglass layups, and engineering trade studies.",
+    highlights: [
+      ["Target apogee", "12,000 ft"],
+      ["Team size", "10 members"],
+      ["Structures subteam", "3 members"]
+    ],
+    milestones: [
+      ["Preliminary Design Review", "Completed"],
+      ["Critical Design Review", "In Progress"],
+      ["Manufacturing & Integration", "Upcoming"],
+      ["Testing & Launch", "Upcoming"],
+      ["Post-Flight Analysis", "Upcoming"]
+    ],
+    tags: ["Structural Design", "Material Selection", "Composite Manufacturing", "Engineering Trade Studies", "Fabrication Planning", "Engineering Design Reviews"],
     illustration: "assets/rocket.svg",
     images: [],
     model: ""
@@ -46,11 +59,33 @@ export const projects = [
     organization: "MEEN 210 — Geometric Modeling",
     role: "Team Lead",
     team: 4,
-    overview: "Our team built a crank-rocker toy with laser-cut plywood, then redesigned it for 3D printing.",
-    development: "A rotating crank drives a link that rocks back and forth. We modeled the parts and assembly in SolidWorks, created engineering drawings and a bill of materials, and laser-cut the plywood components.",
-    secondPhase: "We checked how the parts fit and moved together, then revisited the design for 3D printing. The second phase took the team back through fabrication and prototype testing.",
-    contribution: "I led a team of four, working with three other mechanical engineering students through design, manufacturing, and testing across both phases.",
-    tags: ["SolidWorks", "Mechanical Design", "Laser Cutting", "3D Printing", "Prototyping"],
+    timeline: "Fall 2026",
+    summary: "A two-phase mechanical design project transitioning from a laser-cut four-bar linkage to a gear-driven mechanism incorporating 3D-printed components.",
+    overview: "A two-phase mechanical design project focused on developing an interactive, space-themed toy that simulates the movement of an astronaut around the Moon. The project involved designing, manufacturing, and redesigning the toy under different material and manufacturing constraints.",
+    contribution: "As team lead of a four-member engineering team, I coordinated project responsibilities, facilitated collaborative design decisions, and helped guide the transition between both manufacturing phases. I actively contributed to CAD development, manufacturing considerations, tolerance evaluation, prototype assembly, and iterative problem-solving throughout the project.",
+    phases: [
+      {
+        title: "Phase 1 — Four-Bar Linkage",
+        description: "Our team developed a crank-rocker mechanism that moves an astronaut figure back and forth across the Moon through manual crank rotation. The design was manufactured using laser-cut plywood and commercially available hardware.",
+        images: []
+      },
+      {
+        title: "Phase 2 — Gear-Driven Mechanism",
+        description: [
+          "With the introduction of 3D printing, our team redesigned the mechanical system entirely, replacing the four-bar linkage with a two-gear mechanism. Rotating the rocket-shaped input drives a smaller gear that engages a larger gear connected to an orbital arm, simulating the astronaut orbiting the Moon.",
+          "Our team conducted tolerance testing on 3D-printed components to evaluate appropriate dimensions for press fits and rotational fits, ensuring proper assembly and mechanical movement."
+        ],
+        images: []
+      },
+    ],
+    constraints: [
+      ["Phase 1", "Laser-cut components and commercially available hardware"],
+      ["Phase 2", "Laser-cut and 3D-printed components, with commercially available hardware"],
+      ["Plywood allowance", "Two 12 × 24-inch sheets"],
+      ["Plywood thickness options", "1/8 inch or 1/4 inch"]
+    ],
+    tags: ["SOLIDWORKS", "Mechanism Design", "Engineering Drawings", "Design for Manufacturing (DFM)", "Tolerance Analysis", "Laser Cutting", "3D Printing", "Prototype Testing", "Design Iteration"],
+    cardTags: ["SOLIDWORKS", "Laser Cutting", "3D Printing"],
     illustration: "assets/linkage.svg",
     images: [],
     model: ""
@@ -60,55 +95,87 @@ export const projects = [
     title: "Multi-Tool Badge Holder",
     status: "Completed",
     organization: "NASA HUNCH Design & Prototyping",
+    cardOrganization: "NASA HUNCH — Design & Prototyping",
     role: "Team Lead",
     team: 3,
-    overview: "We designed and prototyped a badge holder that keeps everyday tools within reach.",
-    development: "Our team modeled the holder in Inventor and AutoCAD. We used 3D printing, drilling, and leatherworking to build successive prototypes, testing each version and refining how the pieces fit together.",
-    contribution: "I led our three-person team and contributed to the CAD models and iterative prototyping. We presented our design to NASA staff at Johnson Space Center.",
-    result: "Johnson Space Center Semi-Finalist",
-    tags: ["CAD", "Product Design", "Rapid Prototyping", "Design Iteration", "Prototype Testing"],
-    images: [
-      { src: "assets/id-badge-front.jpeg", alt: "Front of the badge holder prototype with its clip and black frame" },
-      { src: "assets/id-badge-back.jpeg", alt: "Reverse side of the multi-tool badge holder" },
-      { src: "assets/id-badge-top.jpeg", alt: "Top view of the badge holder prototype" },
-      { src: "assets/nasa-hunch-master.png", alt: "NASA HUNCH project presentation sheet showing the team’s design process" }
+    summary: "Development of a multifunctional badge holder for NASA employees through iterative CAD design, fabrication, and prototype testing.",
+    overview: "A product design and prototyping project completed through the NASA HUNCH Design & Prototyping program. Our team developed a multifunctional badge holder intended for NASA employees, integrating practical tools into a compact design for everyday use.",
+    development: [
+      "Our team designed a badge holder incorporating a ruler, attachment clip, glasses and pen holder, flashlight, and level. Through multiple prototype iterations, we utilized CAD modeling, engineering drawings, 3D printing, and hands-on fabrication to evaluate functionality, durability, and component integration.",
+      "The development process involved identifying manufacturing challenges, evaluating prototype performance, and refining the design through iterative testing."
     ],
-    document: "NASA HUNCH Badge Master Sheet (1).pdf",
-    documentTitle: "Project master sheet",
+    contribution: "As team lead of a three-member engineering team, I assigned project deliverables, facilitated weekly meetings, and coordinated our design and prototyping efforts. I also contributed to CAD development, prototype fabrication, and collaborative problem-solving throughout the project.",
+    result: "NASA HUNCH National Semi-Finalist",
+    achievement: "Recognized as a NASA HUNCH National Semi-Finalist and presented our design and physical prototype at NASA's Johnson Space Center in Houston, Texas.",
+    iterations: "4+ prototype iterations",
+    tags: ["Autodesk Inventor", "AutoCAD", "Product Design", "Engineering Drawings", "3D Printing", "Rapid Prototyping", "Design Iteration", "Prototype Testing"],
+    cardTags: ["Autodesk Inventor", "Rapid Prototyping", "Prototype Testing"],
+    // First image is the cover. The others appear in the project gallery.
+    images: [
+      {
+        src: "assets/id-badge-back.jpeg",
+        alt: "Black badge holder with a light, numbered ruler edge, and green bubble level",
+        caption: "Rear view with the flashlight, ruler, and level integrated into the holder."
+      },
+      {
+        src: "assets/id-badge-front.jpeg",
+        alt: "Rectangular badge frame with a metal clip above it",
+        caption: "Front of the prototype with the badge frame and attachment clip."
+      },
+      {
+        src: "assets/id-badge-top.jpeg",
+        alt: "Badge holder viewed edge-on with its metal clip extending to the side",
+        caption: "Top view showing the holder’s profile and clip attachment."
+      },
+      {
+        src: "assets/nasa-hunch-master.png",
+        alt: "Engineering master sheet with dimensioned views and labeled parts",
+        caption: "NASA HUNCH engineering drawings and exploded views of the badge holder."
+      }
+    ],
+    documents: [
+      { title: "Engineering master sheet (PDF)", src: "NASA HUNCH Badge Master Sheet (1).pdf" }
+    ],
     model: ""
-  }
+  },
 ];
 
 export const experience = [
   {
     organization: "Texas A&M Sounding Rocketry Team",
-    role: "Structures Subteam Member",
+    role: "Structures Subteam Member | Valor Program",
     dates: "Fall 2026 – Present",
-    description: "I collaborate with engineers across subteams on structural design, material selection, fabrication planning, and design reviews.",
-    project: "valor-rocket"
+    project: "hiro",
+    description: "Collaborate within a multidisciplinary engineering team on structural design, material selection, and manufacturing planning. Present research and design recommendations during weekly team meetings, coordinate with other engineering subteams, and contribute to technical presentations and design justification for Preliminary and Critical Design Reviews (PDR and CDR)."
   },
   {
     organization: "TAMU CADathon",
-    role: "Workshop & Design Lead",
+    role: "Design & Workshop Officer",
     dates: "Fall 2026 – Present",
-    description: "I help develop a student-led CAD competition by designing challenges, preparing technical workshops, and planning the event with the team."
+    description: [
+      "Collaborate within a five-member subteam to establish a 12-hour student-led CAD competition, develop engineering design challenges, and establish judging criteria. Develop a seven-week, in-person workshop curriculum teaching Onshape and CAD fundamentals to participants of all skill levels.",
+      "Assume rotating leadership responsibilities, coordinate weekly deliverables, and collaborate with the Logistics and Outreach subteams through weekly meetings and presentations."
+    ]
   },
   {
     organization: "Katy Religious Education Center",
     role: "Lead Teacher",
     dates: "2021–2024",
-    description: "Over three years of teaching, I progressed from teaching assistant to lead teacher. I developed weekly lesson plans, led classroom instruction, and mentored students."
-  }
+    description: [
+      "Progressed from teaching assistant to co-teacher and ultimately lead teacher, overseeing a classroom of more than 10 students. Independently developed weekly lesson plans and interactive activities based on established learning objectives, dedicating over five hours per week to preparation and instruction.",
+      "Coordinated with a teaching assistant to facilitate classroom activities, encourage student engagement, and support individual learning needs."
+    ]
+  },
 ];
 
 export const toolkit = {
-  "CAD Software": ["SolidWorks", "Autodesk Inventor", "AutoCAD", "Onshape"],
+  "CAD Software": ["SOLIDWORKS", "Autodesk Inventor", "AutoCAD", "Onshape"],
   "Mechanical Design": ["3D Modeling", "Assembly Design", "Engineering Drawings", "Design for Manufacturing (DFM)", "Tolerance Analysis", "Material Selection", "Engineering Trade Studies", "Design Iteration"],
   "Manufacturing & Prototyping": ["3D Printing", "Laser Cutting", "Rapid Prototyping", "Prototype Testing", "Composite Materials"],
   "Programming & Productivity": ["Python", "Microsoft Office"]
 };
 export const developing = [
-  "Finite Element Analysis (FEA)", "ANSYS Mechanical", "Geometric Dimensioning & Tolerancing (GD&T) — foundational knowledge"
+  "Finite Element Analysis (FEA)", "ANSYS Mechanical", "Geometric Dimensioning & Tolerancing (GD&T)"
 ];
 
 // Each entry has a title, an issuer, and a local file or https:// credential URL.

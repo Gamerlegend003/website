@@ -96,16 +96,18 @@ if (stage) {
 }
 
 // Only project pages with an actual model need this optional dependency.
-const model = document.querySelector('model-viewer');
-if (model && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
+const models = document.querySelectorAll('model-viewer');
+if (models.length && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
     import('https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js')
-      .catch(() => { model.hidden = true; });
+      .catch(() => models.forEach(model => { model.hidden = true; }));
   }, {rootMargin:'300px'});
-  model.addEventListener('error', () => { model.hidden = true; });
-  observer.observe(model.closest('.model'));
+  models.forEach(model => {
+    model.addEventListener('error', () => { model.hidden = true; });
+    observer.observe(model.closest('.model'));
+  });
 }
 
 const dialog = document.querySelector('dialog');
@@ -118,7 +120,7 @@ if (dialog?.showModal) {
     const source = images[current];
     image.src = source.href;
     image.alt = source.querySelector('img').alt;
-    dialog.querySelector('figcaption').textContent = (current + 1) + ' / ' + images.length + '  —  ' + image.alt;
+    dialog.querySelector('figcaption').textContent = (current + 1) + ' / ' + images.length + '  —  ' + source.dataset.caption;
   }
   images.forEach((link, index) => link.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;

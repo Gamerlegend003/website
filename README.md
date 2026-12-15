@@ -32,26 +32,51 @@ To edit the site yourself:
 
 Copy an existing entry inside the `projects` list, including its opening and closing braces. Separate entries with commas. Give it a unique `slug` such as `fixture-design` using lowercase letters, digits and dashes. This creates the address `/projects/fixture-design/`. Keep the slug stable once you have shared the link.
 
-Change the title, status, role, organization, overview, development, contribution and tags. Use `team` for the team size **including you**. Optional fields include `secondPhase`, `result`, `document` plus `documentTitle`, and `model`. Omit unused fields. Keep team outcomes and personal contributions separate.
+Set the title, status, role, organization and optional timeline. Use `team` for the team size including you. Write a short `summary` for the card and page metadata, then a longer `overview` for the project page. The card displays the first three `tags` by default. Set `cardOrganization` or `cardTags` if the card needs different wording.
 
-Place approved photos and CAD renders in a folder such as `assets/fixture-design/`. Use clear filenames and match capitalization exactly. Use paths relative to the website folder, with spaces written normally. The first image is the card and cover. Additional images become the gallery. For example:
+- Use `development` for the design process and `contribution` for your role. Each accepts one string or a list of paragraphs. For a comparison, copy the toy’s `phases` list, with a title and description for each phase.
+- Copy HIRO’s `highlights` or the toy’s `constraints` for short label/value pairs. To update HIRO’s progress, edit each status in `milestones` using `"Completed"`, `"In Progress"` or `"Upcoming"`. Keep the narrative consistent with the current stage.
+- Use `result` for a short distinction shown on both the card and project page. Use `achievement` and optional `iterations` for the details on the project page. Omit unused fields.
+
+### Add photos, models, video and documents
+
+Place approved files in a folder such as `assets/fixture-design/`. Use paths relative to the website folder, matching capitalization and spaces exactly. The first available project image is the card and cover. Additional images appear in the main gallery. An existing `illustration` appears with a concept label only while the project has no cover.
+
+Add any of these fields to a project or to an individual entry in `phases`. Inside a phase, all images appear together under the phase heading. Replace the example filenames and descriptions with your own.
 
 ```js
 images: [
-  { src: "assets/fixture-design/front.webp", alt: "Front of the assembled fixture" },
+  { src: "assets/fixture-design/front.webp", alt: "Front of the assembled fixture",
+    caption: "Assembled fixture before testing." },
   { src: "assets/fixture-design/side.jpg", alt: "Side view showing the clamp" }
 ],
-model: "assets/fixture-design/assembly.glb"
+galleries: [
+  { title: "Testing", images: [
+    { src: "assets/fixture-design/test.jpg", alt: "Fixture mounted to the test bench" }
+  ] }
+],
+videos: [
+  { title: "Assembly demonstration", src: "assets/fixture-design/demo.mp4",
+    poster: "assets/fixture-design/front.webp", captions: "assets/fixture-design/demo.vtt" }
+],
+model: "assets/fixture-design/assembly.glb",
+documents: [
+  { title: "Engineering drawings (PDF)", src: "assets/fixture-design/drawings.pdf" }
+]
 ```
 
-Use optimized WebP or JPEG images, typically about 1400–1800 pixels along the longest side. If a local file cannot be found, the builder warns you and omits it. An `illustration` is only used while there are no photos or renders. It always receives a concept label. Self-contained GLB files are easiest. For glTF, include related textures and binary files in their original folder layout. The model viewer loads on demand from unpkg.com only on pages with a model. Drag to rotate and use the wheel or pinch to zoom. A download link remains available without 3D support.
+Use descriptive `alt` text for each image. A `caption` appears in the lightbox and below gallery thumbnails. Repeat gallery, video or document entries as needed. Video posters and WebVTT caption files are optional. Include captions for spoken audio. For certificates, add the PDF path in the third field of the existing row.
+
+Use optimized WebP or JPEG images, typically about 1400–1800 pixels along the longest side. Self-contained GLB files are easiest. For glTF, preserve the relative paths to textures and binary files. The viewer loads on demand from unpkg.com, with a download link as a fallback.
+
+Leave unavailable media blank or omit the field. The builder warns about missing local files and skips them. It cannot check external links or the contents of a model. Keep confidential files outside the repository, even if they are unlinked.
 
 To remove a project, remove its entry, update `featured` if necessary, and remove related experience links. Rebuild. Then remove that specific project's old folder from `projects/` if you also want its direct URL retired. The builder intentionally does not delete folders.
 
 ## Before approving the redesign
 
 - Replace the existing résumé. It still lists the wearable robotic thumb and an older Netlify address. The redesigned pages omit the thumb. Confirm the preferred portfolio URL before updating the PDF.
-- Replace the labeled concept illustrations for Valor Rocket and Mechanical Linkage Toy with approved project photos or CAD renders. The badge holder uses the existing NASA HUNCH photos and master sheet. No matching interactive models have been supplied for these projects.
+- Replace the labeled concept illustrations for HIRO and Mechanical Linkage Toy with approved project photos or CAD renders. The badge holder uses the existing NASA HUNCH photos and master sheet. No matching interactive models have been supplied for these projects.
 - Add certificate files or credential URLs for Introduction to Geometric Dimensioning and Tolerancing, Learning 3D Printing, and Additive Manufacturing: Optimizing 3D Prints. Their titles already appear without links.
 - Confirm internship availability, current roles, GPA and target graduation when publishing. Review all images and PDFs for permission to share publicly.
 
