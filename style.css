@@ -84,27 +84,35 @@ h1 {font-size:clamp(70px,7.24vw,116px);font-weight:600;letter-spacing:-.059em;wo
 .university {font-size:clamp(18px,1.46vw,23px);line-height:1.45;letter-spacing:-.018em;margin-top:5px;color:var(--muted)}
 .tagline {font-size:clamp(23px,1.96vw,30px);margin-top:clamp(30px,4.2vh,48px);letter-spacing:-.036em;color:#ebebee;font-weight:500}
 .intro .actions {margin-top:30px}
-.scroll,.stage figcaption {position:absolute;bottom:37px;min-height:40px;display:flex;align-items:center;gap:12px}
+.scroll {position:absolute;bottom:37px;min-height:40px;display:flex;align-items:center;gap:12px}
 .scroll,.figure-name,.eyebrow,.status {font:400 11px/1.45 var(--mono);color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
 .scroll {left:0}
 .scroll .icon {height:19px;width:19px}
-.stage {width:100%;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.stage {width:100%;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
 .machine {position:relative;flex:none;width:min(49vw,766px);aspect-ratio:1.28;transform:translate(2%,-1%)}
-.machine .poster,model-viewer {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.machine .poster,.gear-motion,model-viewer {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 model-viewer {visibility:hidden;--poster-color:transparent;--progress-bar-color:var(--soft);--progress-bar-height:2px}
 .live model-viewer {visibility:visible}
 .live .poster,.model.live>img {visibility:hidden}
-.stage figcaption {right:0;width:49%;justify-content:space-between}
+.stage figcaption {width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.gear-motion {opacity:0;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.video-mode.video-ready .gear-motion {opacity:1}
+.video-mode.video-ready .poster {visibility:hidden}
 .figure-name {color:#bbbdc4;letter-spacing:.065em;text-wrap:balance}
 .figure-name a {display:inline-block;border-bottom:1px solid #62656e}
 .figure-name a:hover {color:white}
 .controls,.hint {display:flex;align-items:center}
-.controls {gap:14px}
+.controls {gap:9px;justify-content:center;flex-wrap:wrap;min-height:36px}
+.gear-button {display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border:1px solid #51545b;border-radius:8px;background:#ffffff06;color:var(--text);font-size:12px;line-height:1.2;white-space:nowrap;min-height:36px}
+.gear-button:hover {border-color:#a5a7ad;background:#ffffff12}
+.gear-button .icon {width:14px;height:14px}
+.gear-status {font-size:12px;color:var(--soft)}
+.gear-status:empty {display:none}
 .hint {display:none;font-size:12px;gap:8px;color:var(--soft);white-space:nowrap}
 .live .hint {display:flex}
 .hint .icon {width:20px;height:20px}
-.round .pause {stroke-width:2.8}
-.round .play,.paused .pause {display:none}
+.round .pause,.gear-button .pause {stroke-width:2.8}
+.round .play,.gear-button .play,.paused .pause {display:none}
 .paused .play {display:block;fill:currentColor}
 
 /* Number the main content sections in document order. */
@@ -293,7 +301,6 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media (max-width:1180px) {
   :root {--page:89%;--nav:76px}
-  .live .hint {display:none}
   .hero-inner {min-height:clamp(656px,calc(100svh - var(--nav)),850px)}
   .toolkit {gap:28px 5%}
   .bento {grid-template-columns:1fr 1fr}
@@ -328,7 +335,6 @@ body:has(dialog[open]) {overflow:hidden}
   .title {font-size:2.65vw}
   .actions {gap:10px}
   .button {padding-inline:17px;gap:9px}
-  .stage figcaption {width:48%}
   .figure-name {font-size:10px}
   .controls {gap:6px}
   .timeline li {grid-template-columns:37% 1fr}
@@ -344,7 +350,7 @@ body:has(dialog[open]) {overflow:hidden}
   :root {--nav:72px}
   .hero-inner {padding:26px 0 85px;min-height:max(610px,calc(100svh - var(--nav)))}
   .machine {width:min(49vw,calc(125svh - 236px));min-width:min(46vw,475px)}
-  .stage figcaption,.scroll {bottom:21px}
+  .scroll {bottom:21px}
   .tagline {margin-top:30px}
   .intro .actions {margin-top:28px}
 }
@@ -366,7 +372,7 @@ body:has(dialog[open]) {overflow:hidden}
   .button:not(.nav-resume) {font-size:14px;min-height:49px}
   .stage {flex-direction:column;align-items:center;margin-top:23px}
   .machine {width:min(100%,450px);min-width:0;transform:none}
-  .stage figcaption {position:static;width:100%;min-height:26px;margin-top:13px;justify-content:center}
+  .stage figcaption {min-height:26px;margin-top:4px;justify-content:center}
   .scroll {display:none}
   .block {padding:70px 0}
   .split,.project-intro {grid-template-columns:1fr;gap:38px}

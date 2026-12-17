@@ -25,6 +25,7 @@ export const heroGear = {
   project: "mechanical-linkage-toy",
   model: "assets/homepage-gear/Linkage-Gear-Hero.glb",
   poster: "assets/homepage-gear/Linkage-Gear-Hero-poster.webp",
+  motion: "assets/homepage-gear/Linkage-Gear-Hero-motion.mp4",
   alt: "The toy’s 30-tooth pinion meshes with its 60-tooth gear.",
   animation: "Gear drive - 2 to 1",
   orbit: "24deg 43deg 92%"

@@ -54,12 +54,15 @@
     camera-orbit="24deg 43deg 92%"
 
     animation-name="Gear drive - 2 to 1" disable-zoom disable-pan></model-viewer>
+          <video class="gear-motion" src="/assets/homepage-gear/Linkage-Gear-Hero-motion.mp4" muted playsinline loop preload="none" hidden aria-label="Video of the two gears spinning"></video>
         </div>
         <figcaption>
           <span class="figure-name">Two-gear mechanism · <a href="/projects/mechanical-linkage-toy/">Mechanical Linkage Toy</a></span>
           <span class="controls">
             <span class="hint"><svg class="icon rotate" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.6c3 .9 5 2.6 5 4.4 0 2.8-4.5 5-10 5S2 13.8 2 11c0-2.3 3.1-4.2 7.4-4.8M9 13l3 3-3 3"/></svg> Drag to rotate</span>
-            <button hidden data-play class="round paused" type="button" aria-label="Play animation"><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg></button>
+            <span class="gear-status" role="status"></span>
+            <button hidden data-play class="gear-button paused" type="button"><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg> <span>Play animation</span></button>
+            <button hidden data-mode class="gear-button" type="button">Watch video</button>
           </span>
         </figcaption>
       </figure>

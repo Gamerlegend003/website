@@ -128,6 +128,7 @@ function hero() {
   const toy = projects.find(p => p.slug === heroGear.project);
   const src = asset(heroGear.model);
   const poster = asset(heroGear.poster);
+  const motion = asset(heroGear.motion);
   return `<section class="hero" aria-labelledby="intro">
     <div class="wrap hero-inner">
       <div class="intro">
@@ -142,12 +143,15 @@ function hero() {
         <div class="machine">
           <img class="poster" src="${poster}" alt="${esc(heroGear.alt)}" fetchpriority="high" width="1240" height="880">
           ${src ? viewer(heroGear,src,poster,heroGear.alt) : ''}
+          ${motion ? `<video class="gear-motion" src="${motion}" muted playsinline loop preload="none" hidden aria-label="Video of the two gears spinning"></video>` : ''}
         </div>
         <figcaption>
           <span class="figure-name">Two-gear mechanism${toy ? ` · <a href="${projectLink(toy)}">${esc(toy.title)}</a>` : ''}</span>
           <span class="controls">
             <span class="hint">${icon('rotate')} Drag to rotate</span>
-            <button hidden data-play class="round paused" type="button" aria-label="Play animation">${icon('pause')}${icon('play')}</button>
+            <span class="gear-status" role="status"></span>
+            <button hidden data-play class="gear-button paused" type="button">${icon('pause')}${icon('play')} <span>Play animation</span></button>
+            ${motion ? `<button hidden data-mode class="gear-button" type="button">Watch video</button>` : ''}
           </span>
         </figcaption>
       </figure>` : ''}
