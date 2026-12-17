@@ -21,6 +21,20 @@ export const profile = {
   contact: "I'm always open to engineering opportunities, meaningful collaborations, and new connections."
 };
 
+export const heroGear = {
+  project: "mechanical-linkage-toy",
+  model: "assets/homepage-gear/Linkage-Gear-Hero.glb",
+  poster: "assets/homepage-gear/Linkage-Gear-Hero-poster.webp",
+  alt: "The toy’s 30-tooth pinion meshes with its 60-tooth gear.",
+  animation: "Gear drive - 2 to 1",
+  orbit: "24deg 43deg 92%"
+};
+
+const gearCover = {
+  src: "assets/linkage-toy/phase-2/cad-cover.webp",
+  alt: "CAD assembly of the Moon toy with two gears beneath the astronaut."
+};
+
 // The featured project uses the largest card. Set its status in the project below.
 export const featured = "hiro";
 export const projects = [
@@ -48,9 +62,13 @@ export const projects = [
       ["Post-Flight Analysis", "Upcoming"]
     ],
     tags: ["Structural Design", "Material Selection", "Composite Manufacturing", "Engineering Trade Studies", "Fabrication Planning", "Engineering Design Reviews"],
-    illustration: "assets/rocket.svg",
-    images: [],
-    model: ""
+    poster: {
+      src: "assets/hiro/HIRO-cover.png",
+      alt: "HIRO rocket CAD assembly from the fins to the nose cone."
+    },
+    model: "assets/hiro/HIRO-interactive.glb",
+    orbit: "20deg 79deg 100%",
+    orientation: "-55deg 0deg 0deg"
   },
   {
     slug: "mechanical-linkage-toy",
@@ -67,7 +85,17 @@ export const projects = [
       {
         title: "Phase 1 — Four-Bar Linkage",
         description: "Our team developed a crank-rocker mechanism that moves an astronaut figure back and forth across the Moon through manual crank rotation. The design was manufactured using laser-cut plywood and commercially available hardware.",
-        images: []
+        model: "assets/linkage-toy/phase-1/model.glb",
+        orbit: "22deg 76deg 105%",
+        poster: {
+          src: "assets/linkage-toy/phase-1/cad-cover.webp",
+          alt: "CAD assembly showing the four-bar linkage and astronaut above the Moon."
+        },
+        videos: [{
+          title: "Four-bar linkage in motion",
+          src: "assets/linkage-toy/phase-1/demonstration.mp4",
+          poster: "assets/linkage-toy/phase-1/prototype.webp"
+        }]
       },
       {
         title: "Phase 2 — Gear-Driven Mechanism",
@@ -75,7 +103,14 @@ export const projects = [
           "With the introduction of 3D printing, our team redesigned the mechanical system entirely, replacing the four-bar linkage with a two-gear mechanism. Rotating the rocket-shaped input drives a smaller gear that engages a larger gear connected to an orbital arm, simulating the astronaut orbiting the Moon.",
           "Our team conducted tolerance testing on 3D-printed components to evaluate appropriate dimensions for press fits and rotational fits, ensuring proper assembly and mechanical movement."
         ],
-        images: []
+        model: "assets/linkage-toy/phase-2/model.glb",
+        orbit: "-64deg 73deg 100%",
+        poster: gearCover,
+        videos: [{
+          title: "Gear-driven mechanism in motion",
+          src: "assets/linkage-toy/phase-2/demonstration.mp4",
+          poster: "assets/linkage-toy/phase-2/video-poster.webp"
+        }]
       },
     ],
     constraints: [
@@ -86,9 +121,34 @@ export const projects = [
     ],
     tags: ["SOLIDWORKS", "Mechanism Design", "Engineering Drawings", "Design for Manufacturing (DFM)", "Tolerance Analysis", "Laser Cutting", "3D Printing", "Prototype Testing", "Design Iteration"],
     cardTags: ["SOLIDWORKS", "Laser Cutting", "3D Printing"],
-    illustration: "assets/linkage.svg",
-    images: [],
-    model: ""
+    cardCover: gearCover,
+    images: [
+      {
+        src: "assets/linkage-toy/phase-2/prototype-front.webp",
+        alt: "Front of the prototype showing the astronaut, Moon and yellow gears in the open base.",
+        caption: "Phase 2 — Gear-driven prototype"
+      },
+      {
+        src: "assets/linkage-toy/phase-1/prototype.webp",
+        alt: "Plywood prototype with a crank wheel and a link connected to the astronaut.",
+        caption: "Phase 1 — Laser-cut prototype"
+      },
+      {
+        src: "assets/linkage-toy/phase-1/annotated-mechanism.webp",
+        alt: "Labels identify the crank wheel, coupler, rocker, astronaut and base.",
+        caption: "Phase 1 — Linkage components"
+      },
+      {
+        src: "assets/linkage-toy/phase-1/exploded-view.webp",
+        alt: "Exploded view showing the connections between the linkage, astronaut, base and fasteners.",
+        caption: "Phase 1 — Exploded view"
+      },
+      {
+        src: "assets/linkage-toy/phase-2/prototype-angle.webp",
+        alt: "Angled view of the yellow gears under the gray Moon and the astronaut above it.",
+        caption: "Phase 2 — Gear train and orbital arm"
+      }
+    ]
   },
   {
     slug: "multi-tool-badge-holder",
@@ -182,8 +242,8 @@ export const developing = [
 export const certificates = [
   ["Autodesk Certified User — Inventor", "Autodesk", "Inventor Certificate.pdf"],
   ["SOLIDWORKS Essential Training", "LinkedIn Learning", "SolidWorks Certificate.pdf"],
-  ["Introduction to Geometric Dimensioning and Tolerancing", "LinkedIn Learning", ""],
-  ["Learning 3D Printing", "LinkedIn Learning", ""],
-  ["Additive Manufacturing: Optimizing 3D Prints", "LinkedIn Learning", ""],
+  ["Introduction to Geometric Dimensioning and Tolerancing", "LinkedIn Learning", "assets/certificates/gdt-certificate.pdf"],
+  ["Learning 3D Printing", "LinkedIn Learning", "assets/certificates/3d-printing-certificate.pdf"],
+  ["Additive Manufacturing: Optimizing 3D Prints", "LinkedIn Learning", "assets/certificates/additive-manufacturing-certificate.pdf"],
   ["Learning Arduino: Foundations", "LinkedIn Learning", "Arduino Foundations Certificate.pdf"]
 ];

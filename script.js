@@ -68,46 +68,89 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   }
 }
 
-const stage = document.querySelector('.stage');
-if (stage) {
-  const desktop = matchMedia('(min-width: 761px) and (pointer:fine)');
-  let stop, loading = false;
-  async function enableGearbox() {
-    if (!desktop.matches || reduced.matches || navigator.connection?.saveData) {
-      stop?.();
-      stop = undefined;
-      return;
-    }
-    if (stop || loading || !window.WebGL2RenderingContext || !window.IntersectionObserver) return;
-    loading = true;
-    try {
-      const {mount} = await import('./assets/gearbox.js');
-      if (desktop.matches && !reduced.matches) stop = mount(stage);
-    } catch {
-      // The static render stays visible if WebGL or the module is unavailable.
-      stage.classList.remove('live');
-    } finally {
-      loading = false;
-    }
+// The GLBs have no src until requested. The first request also loads the
+// shared viewer. Static images and direct downloads work without WebGL.
+async function loadModel(model) {
+  const container = model.closest('.model, .stage');
+  const button = container.querySelector('button');
+  const fallback = () => {
+    container.classList.remove('live');
+    button.hidden = true;
+    model.hidden = true;
+  };
+  model.addEventListener('error', fallback, {once:true});
+  try {
+    await import('./assets/model-viewer.min.js');
+    model.src = model.dataset.src;
+  } catch {
+    fallback();
   }
-  desktop.addEventListener('change', enableGearbox);
-  reduced.addEventListener('change', enableGearbox);
-  enableGearbox();
 }
 
-// Only project pages with an actual model need this optional dependency.
-const models = document.querySelectorAll('model-viewer');
-if (models.length && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    import('https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js')
-      .catch(() => models.forEach(model => { model.hidden = true; }));
-  }, {rootMargin:'300px'});
-  models.forEach(model => {
-    model.addEventListener('error', () => { model.hidden = true; });
-    observer.observe(model.closest('.model'));
+function setupProjectModel(panel) {
+  const model = panel.querySelector('model-viewer');
+  const button = panel.querySelector('[data-load]');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    button.querySelector('span').textContent = 'Loading 3D…';
+    button.setAttribute('aria-busy','true');
+    loadModel(model);
+  }, {once:true});
+  model.addEventListener('poster-dismissed', () => {
+    panel.classList.add('live');
+    if (button === document.activeElement) {
+      // Focus the viewer's keyboard controls without adding a second tab stop.
+      model.shadowRoot?.querySelector('[role="img"][tabindex="0"]')?.focus({preventScroll:true});
+    }
+    button.hidden = true;
+  }, {once:true});
+}
+
+function setupGears(stage) {
+  const model = stage.querySelector('model-viewer');
+  const button = stage.querySelector('[data-play]');
+  let requested = false;
+  function syncControl() {
+    const paused = model.paused;
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+  }
+  function play() {
+    // With reduced motion, a deliberate play runs the supplied clip just once.
+    model.play({repetitions:reduced.matches ? 1 : Infinity});
+  }
+  function start() {
+    button.hidden = true;
+    loadModel(model);
+  }
+  model.addEventListener('load', () => {
+    stage.classList.add('live');
+    button.hidden = false;
+    if (requested || !reduced.matches) play();
+    syncControl();
+  }, {once:true});
+  model.addEventListener('play', syncControl);
+  model.addEventListener('pause', syncControl);
+  model.addEventListener('finished', () => model.pause());
+  button.addEventListener('click', () => {
+    if (!model.loaded) {
+      requested = true;
+      start();
+    } else if (model.paused) play();
+    else model.pause();
   });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && model.loaded) model.pause();
+  });
+  if (reduced.matches || navigator.connection?.saveData) button.hidden = false;
+  else start();
+}
+
+const stage = document.querySelector('.stage');
+if (document.querySelector('model-viewer') && window.IntersectionObserver &&
+    window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')) {
+  if (stage?.querySelector('model-viewer')) setupGears(stage);
+  document.querySelectorAll('.model').forEach(setupProjectModel);
 }
 
 const dialog = document.querySelector('dialog');

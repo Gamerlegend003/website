@@ -40,7 +40,11 @@ Set the title, status, role, organization and optional timeline. Use `team` for 
 
 ### Add photos, models, video and documents
 
-Place approved files in a folder such as `assets/fixture-design/`. Use paths relative to the website folder, matching capitalization and spaces exactly. The first available project image is the card and cover. Additional images appear in the main gallery. An existing `illustration` appears with a concept label only while the project has no cover.
+Place approved files in a folder such as `assets/fixture-design/`. Use paths relative to the website folder, matching capitalization and spaces exactly. The first project image normally appears on both the card and the detail page. Additional images form the project gallery.
+
+- Use `cardCover` with `src` and `alt` for a separate CAD card image. The toy uses its Phase 2 CAD cover on the card and its front prototype photograph on the detail page.
+- Add a `model` with a `poster` object to put the interactive viewer in the project header. The poster also becomes the default card image, and all entries in `images` go into the gallery. See HIRO for an example.
+- Each phase can have its own model and poster. A visitor must select **View in 3D** to load that assembly. Use `orbit` to frame the starting camera and optional `orientation` to set the model’s roll, pitch and yaw. Leave both out for the viewer defaults.
 
 Add any of these fields to a project or to an individual entry in `phases`. Inside a phase, all images appear together under the phase heading. Replace the example filenames and descriptions with your own.
 
@@ -60,6 +64,8 @@ videos: [
     poster: "assets/fixture-design/front.webp", captions: "assets/fixture-design/demo.vtt" }
 ],
 model: "assets/fixture-design/assembly.glb",
+poster: { src: "assets/fixture-design/cad.webp", alt: "CAD assembly of the fixture" },
+orbit: "20deg 75deg 105%",
 documents: [
   { title: "Engineering drawings (PDF)", src: "assets/fixture-design/drawings.pdf" }
 ]
@@ -67,7 +73,7 @@ documents: [
 
 Use descriptive `alt` text for each image. A `caption` appears in the lightbox and below gallery thumbnails. Repeat gallery, video or document entries as needed. Video posters and WebVTT caption files are optional. Include captions for spoken audio. For certificates, add the PDF path in the third field of the existing row.
 
-Use optimized WebP or JPEG images, typically about 1400–1800 pixels along the longest side. Self-contained GLB files are easiest. For glTF, preserve the relative paths to textures and binary files. The viewer loads on demand from unpkg.com, with a download link as a fallback.
+Use optimized WebP or JPEG images, typically about 1400–1800 pixels along the longest side. Self-contained GLB files are easiest. For glTF, preserve the relative paths to textures and binary files. The site hosts its own viewer. Each project model has a download link and keeps its still image if 3D is unavailable. The toy videos are silent 4∶3 clips with native controls. Their poster paths are strings, separate from the model poster objects.
 
 Leave unavailable media blank or omit the field. The builder warns about missing local files and skips them. It cannot check external links or the contents of a model. Keep confidential files outside the repository, even if they are unlinked.
 
@@ -75,22 +81,13 @@ To remove a project, remove its entry, update `featured` if necessary, and remov
 
 ## Before approving the redesign
 
-- Replace the existing résumé. It still lists the wearable robotic thumb and an older Netlify address. The redesigned pages omit the thumb. Confirm the preferred portfolio URL before updating the PDF.
-- Replace the labeled concept illustrations for HIRO and Mechanical Linkage Toy with approved project photos or CAD renders. The badge holder uses the existing NASA HUNCH photos and master sheet. No matching interactive models have been supplied for these projects.
-- Add certificate files or credential URLs for Introduction to Geometric Dimensioning and Tolerancing, Learning 3D Printing, and Additive Manufacturing: Optimizing 3D Prints. Their titles already appear without links.
-- Confirm internship availability, current roles, GPA and target graduation when publishing. Review all images and PDFs for permission to share publicly.
+- The current résumé remains unchanged. It still lists the wearable robotic thumb and an older Netlify address. Wait for the replacement PDF before updating those links.
+- Confirm internship availability, current roles, GPA and target graduation. Review all new media and PDFs for permission to share publicly. All six certificates currently link to their original PDFs.
 
 ## For maintainers
 
-- `build.mjs` contains the shared templates. `style.css` controls appearance and layout. `script.js` handles navigation, the gallery, lazy loading and motion preferences.
-- `tools/gearbox.js` is the editable source of the illustrative planetary gearbox. `assets/gearbox.js` is the ready-to-serve bundle with Three.js. `assets/planetary.webp` is a still rendered from that same geometry for mobile, reduced motion and unavailable WebGL. Slow renderers pause automatically. The figure is separate from student projects.
-- Only if changing the 3D implementation, install Three.js 0.180.0 and esbuild 0.25.11 in a temporary directory outside the repository and rebuild from the website root. For example, on macOS/Linux with npm:
-
-```sh
-tools=$(mktemp -d)
-npm install --prefix "$tools" three@0.180.0 esbuild@0.25.11
-NODE_PATH="$tools/node_modules" "$tools/node_modules/.bin/esbuild" tools/gearbox.js --bundle --minify --format=esm --outfile=assets/gearbox.js
-```
-
-- Self-hosted Latin fonts are Space Grotesk, Inter and IBM Plex Mono from Fontsource. Licenses are in `assets/fonts/` and `assets/three-LICENSE.txt`.
-- Check `node --check script.js`, rebuild, and inspect `git diff` before sharing. Test keyboard navigation, Escape in menus and galleries, 3D controls, reduced motion, résumé downloads, PDF destinations and the direct project URLs. Keep `CNAME` and hosting settings unchanged unless explicitly requested.
+- `build.mjs` contains the shared templates. `style.css` controls layout. `script.js` handles navigation, the gallery, model loading and motion preferences.
+- Edit `heroGear` in `content.mjs` to change the homepage model, poster, associated project or initial camera. The 24-second clip **Gear drive - 2 to 1** is embedded in the GLB. The 30-tooth pinion makes two turns opposite the 60-tooth gear’s single turn. The camera stays fixed until the visitor moves it. Reduced motion and data saver start with the poster. With reduced motion, explicit playback runs one cycle.
+- `assets/model-viewer.min.js` is the prebuilt `dist/model-viewer.min.js` from `@google/model-viewer@4.4.0`. If upgrading, copy the distribution and accompanying licenses from the npm package, then retest the animation, keyboard focus, dragging, zoom and fallback. The project assemblies are static. Their demonstrations show physical motion.
+- Space Grotesk, Inter and IBM Plex Mono are served locally. Font licenses are in `assets/fonts/`. Viewer and dependency licenses are in `assets/*-LICENSE.txt`.
+- Run `node --check script.js` and `node build.mjs`. Inspect `git diff`, review mobile and desktop layouts, and check navigation, galleries, video playback, reduced motion and all PDF links. Keep `CNAME` and hosting settings unchanged unless explicitly requested.

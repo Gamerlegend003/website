@@ -1,6 +1,6 @@
 // Static HTML generator. Run with Node, no package install or server-side JS.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { profile as me, projects, featured, experience, toolkit, developing, certificates } from './content.mjs';
+import { profile as me, heroGear, projects, featured, experience, toolkit, developing, certificates } from './content.mjs';
 
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -19,7 +19,6 @@ const paths = {
   right: 'M3 12h18m-7-7 7 7-7 7',
   external: 'M5 19 19 5M6 5h13v13',
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
-  layers: 'm2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5',
   pause: 'M8 5v14M16 5v14',
   play: 'M6 4v16l13-8Z',
   rotate: 'M17 6.6c3 .9 5 2.6 5 4.4 0 2.8-4.5 5-10 5S2 13.8 2 11c0-2.3 3.1-4.2 7.4-4.8M9 13l3 3-3 3',
@@ -100,7 +99,35 @@ function page(content, project) {
 `.replace(/^[ \t]+$/gm, '');
 }
 
+// Keep the supplied still accessible until the interactive scene has rendered.
+// A data attribute prevents another viewer on the page from fetching this GLB.
+function viewer(item, src, poster, alt) {
+  return `<model-viewer data-src="${src}"${poster ? ` poster="${poster}"` : ''} alt="${esc(alt)}"
+    camera-controls exposure="0.65" touch-action="pan-y" interaction-prompt="none" loading="lazy"
+    ${item.orbit ? `camera-orbit="${esc(item.orbit)}"` : ''}
+    ${item.orientation ? `orientation="${esc(item.orientation)}"` : ''}
+    ${item.animation ? `animation-name="${esc(item.animation)}" disable-zoom disable-pan` : ''}></model-viewer>`;
+}
+
+function projectViewer(item) {
+  const src = asset(item.model);
+  if (!src) return '';
+  const poster = asset(item.poster?.src);
+  const title = esc(item.title);
+  return `<div class="visual cad model">
+    ${poster ? `<img src="${poster}" alt="${esc(item.poster.alt)}">` : ''}
+    ${viewer(item, src, poster, '3D model of '+item.title)}
+    <div class="model-actions">
+      <button hidden type="button" class="text-link" data-load aria-label="View in 3D: ${title}">${icon('rotate')} <span>View in 3D</span></button>
+      <a class="round" href="${src}" download aria-label="Download 3D model of ${title}" title="Download 3D model">${icon('download')}</a>
+    </div>
+  </div>`;
+}
+
 function hero() {
+  const toy = projects.find(p => p.slug === heroGear.project);
+  const src = asset(heroGear.model);
+  const poster = asset(heroGear.poster);
   return `<section class="hero" aria-labelledby="intro">
     <div class="wrap hero-inner">
       <div class="intro">
@@ -111,33 +138,35 @@ function hero() {
         <p class="tagline">${esc(me.tagline)}</p>
         <div class="actions"><a class="button primary" href="#projects">Explore My Work ${icon('down')}</a>${download}</div>
       </div>
-      <figure class="stage">
+      ${poster ? `<figure class="stage">
         <div class="machine">
-          <div class="drawing" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <img class="poster" src="/assets/planetary.webp" alt="Illustration of a machined planetary gearbox with four planet gears" fetchpriority="high" width="1260" height="1260">
-          <canvas tabindex="0" aria-label="Illustrative planetary gearbox. Drag or use arrow keys to rotate."></canvas>
+          <img class="poster" src="${poster}" alt="${esc(heroGear.alt)}" fetchpriority="high" width="1240" height="880">
+          ${src ? viewer(heroGear,src,poster,heroGear.alt) : ''}
         </div>
         <figcaption>
-          <span class="figure-name"><span>Fig. 01</span> Planetary Gearbox</span>
+          <span class="figure-name">Two-gear mechanism${toy ? ` · <a href="${projectLink(toy)}">${esc(toy.title)}</a>` : ''}</span>
           <span class="controls">
             <span class="hint">${icon('rotate')} Drag to rotate</span>
-            <button data-explode class="round" type="button" aria-label="Exploded view" aria-pressed="false" title="Exploded view">${icon('layers')}</button>
-            <button data-play class="round" type="button" aria-label="Pause animation">${icon('pause')}${icon('play')}</button>
+            <button hidden data-play class="round paused" type="button" aria-label="Play animation">${icon('pause')}${icon('play')}</button>
           </span>
         </figcaption>
-      </figure>
+      </figure>` : ''}
       <a class="scroll" href="#about">${icon('down')} Scroll to explore</a>
     </div>
   </section>`;
 }
 
 function visual(p, detail) {
-  const cover=photos(p)[0], illustration = !cover && asset(p.illustration);
-  if (!cover && !illustration) return '';
-  const image = `<img src="${cover ? asset(cover.src) : illustration}" alt="${cover ? esc(cover.alt) : 'Concept illustration, not a project render'}" ${detail?'':'loading="lazy"'}>`;
-  return `<div class="visual ${illustration?'sketch':'photo'}">${detail && cover ?
-    imageLink(cover,image) : image}
-    ${illustration ? '<span>Concept illustration</span>':''}</div>`;
+  if (detail && p.model && p.poster && asset(p.model)) return projectViewer(p);
+  const cad = (!detail && p.cardCover) || p.poster;
+  if (asset(cad?.src)) {
+    return `<div class="visual cad"><img src="${asset(cad.src)}" alt="${esc(cad.alt)}" ${detail?'':'loading="lazy"'}></div>`;
+  }
+  const cover = photos(p)[0];
+  if (!cover) return '';
+  const image = `<img src="${asset(cover.src)}" alt="${esc(cover.alt)}" ${detail?'':'loading="lazy"'}>`;
+  return `<div class="visual photo">${detail ? imageLink(cover,image) : image}
+    </div>`;
 }
 function card(p) {
   return `<a class="card ${p.slug===featured?'featured':''}" href="${projectLink(p)}">
@@ -236,12 +265,12 @@ function gallery(images) {
 // A phase accepts the same optional media as a whole project. Only the
 // project's first photo is reserved for its cover.
 function media(item, phase = false) {
-  const images = photos(item).slice(phase ? 0 : 1);
+  const images = photos(item).slice(phase || item.poster ? 0 : 1);
   const galleries = [
     { title: phase ? '' : 'Project Gallery', images },
     ...(item.galleries || []).map(g => ({ title:g.title, images:photos(g) }))
   ];
-  const model = asset(item.model);
+  const model = !phase && !item.poster && projectViewer(item);
   const videos = available(item.videos);
   const docs = available(item.documents);
   function section(title, body) {
@@ -249,19 +278,16 @@ function media(item, phase = false) {
     return `<div class="media">${title ? `<${tag}>${esc(title)}</${tag}>` : ''}${body}</div>`;
   }
   return [
-    ...galleries.filter(g => g.images.length).map(g => section(g.title, gallery(g.images))),
     ...videos.map(video => {
       const poster = asset(video.poster);
       const captions = asset(video.captions);
-      return section(video.title, `<video controls playsinline preload="none" src="${asset(video.src)}"
+      return section(video.title, `<video controls playsinline muted preload="none" src="${asset(video.src)}"
         aria-label="${esc(video.title)}"${poster ? ` poster="${poster}"` : ''}>
         ${captions ? `<track kind="captions" src="${captions}" srclang="en" label="English" default>` : ''}
       </video>`);
     }),
-    model && section('Interactive Model', `<div class="model">
-      <model-viewer src="${model}" camera-controls touch-action="pan-y" loading="lazy" alt="3D model of ${esc(item.title)}"></model-viewer>
-      <a class="text-link" href="${model}" download>Download model ${icon('download')}</a>
-    </div>`),
+    ...galleries.filter(g => g.images.length).map(g => section(g.title, gallery(g.images))),
+    model && section('Interactive Model', model),
     docs.length ? `<div class="documents">${join(docs, doc =>
       `<a class="text-link" href="${asset(doc.src)}" download>${esc(doc.title)} ${icon('download')}</a>`)}</div>` : ''
   ].filter(Boolean).join('\n');
@@ -288,8 +314,9 @@ function lightbox() {
 }
 
 function projectContent(p) {
-  const phases = (p.phases || []).map(phase => ({ ...phase, media:media(phase,true) }))
-    .filter(phase => phase.description || phase.media);
+  const phases = (p.phases || []).map(phase => ({
+    ...phase, viewer:projectViewer(phase), media:media(phase,true)
+  })).filter(phase => phase.description || phase.viewer || phase.media);
   const hasPhotos = [p,...phases].some(item =>
     photos(item).length || item.galleries?.some(g => photos(g).length));
   const back = `<a href="/#projects" class="text-link">${icon('left')} Back to projects</a>`;
@@ -314,7 +341,10 @@ function projectContent(p) {
     ${phases.length ? `<section>
       <h2>Design & Development</h2>
       <div class="phases">${join(phases, phase => `<div>
-        <h3>${esc(phase.title)}</h3>${phase.media}${paragraphs(phase.description)}
+        <h3>${esc(phase.title)}</h3>
+        ${phase.viewer}
+        <div class="phase-description">${paragraphs(phase.description)}</div>
+        ${phase.media}
       </div>`)}</div>
     </section>` : ''}
     ${design || constraints || roleNotes || skills ? `<div class="split notes">
