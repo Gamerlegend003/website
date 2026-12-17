@@ -164,8 +164,10 @@ function visual(p, detail) {
   }
   const cover = photos(p)[0];
   if (!cover) return '';
-  const image = `<img src="${asset(cover.src)}" alt="${esc(cover.alt)}" ${detail?'':'loading="lazy"'}>`;
-  return `<div class="visual photo">${detail ? imageLink(cover,image) : image}
+  const naturalFit = detail && cover.detailFit === 'natural';
+  const dimensions = naturalFit && cover.width && cover.height ? ` width="${esc(cover.width)}" height="${esc(cover.height)}"` : '';
+  const image = `<img src="${asset(cover.src)}" alt="${esc(cover.alt)}"${dimensions} ${detail?'':'loading="lazy"'}>`;
+  return `<div class="visual photo${naturalFit ? ' photo-natural' : ''}">${detail ? imageLink(cover,image) : image}
     </div>`;
 }
 function card(p) {
@@ -214,7 +216,7 @@ function home() {
           <p class="dates">${esc(item.dates)}</p>
           <div><h3>${esc(item.organization)}</h3>
           <p class="role">${esc(item.role)}</p>${paragraphs(item.description)}
-          ${project ? `<a class="text-link" href="${projectLink(project)}">View ${esc(project.title)} ${icon('external')}</a>` : ''}</div>
+          ${project ? `<a class="text-link" href="${projectLink(project)}">View ${esc(project.title)} ${icon('external')}</a>` : ''}${item.website ? `<a class="text-link" href="${esc(item.website)}" ${newTab}>Visit CADathon website ${icon('external')}</a>` : ''}</div>
         </li>`;
       })}</ol>
     </div>

@@ -452,3 +452,28 @@ body:has(dialog[open]) {overflow:hidden}
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
+
+
+/* Preserve the approved portrait prototype photograph rather than letterbox or crop it. */
+.project-intro .visual.photo-natural {
+  aspect-ratio:auto;
+  width:min(100%,620px,62vh);
+  justify-self:center;
+}
+.project-intro .photo-natural .open-image {
+  height:auto;
+  border-radius:inherit;
+}
+.project-intro .photo-natural img {
+  display:block;
+  position:static;
+  width:100%;
+  height:auto;
+  background:transparent;
+  object-fit:contain;
+  object-position:center;
+}
+.project-intro .photo-natural .open-image:hover img {transform:none}
+@media (max-width:760px) {
+  .project-intro .visual.photo-natural {width:min(100%,420px)}
+}

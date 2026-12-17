@@ -6,7 +6,7 @@ export const profile = {
   title: "Mechanical Engineering Student",
   university: "Texas A&M University",
   tagline: "Design. Analyze. Build.",
-  email: "ilyanallana@tamu.edu",
+  email: "allana.ilyan1@gmail.com",
   linkedin: "https://www.linkedin.com/in/ilyanallana/",
   resume: "assets/ResumePortfolio.pdf",
   degree: "Bachelor of Science in Mechanical Engineering",
@@ -125,6 +125,9 @@ export const projects = [
     images: [
       {
         src: "assets/linkage-toy/phase-2/prototype-front.webp",
+        detailFit: "natural",
+        width: 1020,
+        height: 1140,
         alt: "Front of the prototype showing the astronaut, Moon and yellow gears in the open base.",
         caption: "Phase 2 — Gear-driven prototype"
       },
@@ -210,6 +213,7 @@ export const experience = [
   },
   {
     organization: "TAMU CADathon",
+    website: "https://tamucadathon.org/",
     role: "Design & Workshop Officer",
     dates: "Fall 2026 – Present",
     description: [
