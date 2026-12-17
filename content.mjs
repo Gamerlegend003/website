@@ -45,12 +45,12 @@ export const projects = [
     organization: "Texas A&M Sounding Rocketry Team — Valor Program",
     role: "Structures Subteam Member",
     timeline: "Fall 2026 – Present",
-    summary: "Development of a sounding rocket targeting an apogee of 12,000 feet, with an onboard camera and telemetry collection for post-flight analysis.",
-    overview: "HIRO is a sounding rocket being developed by a 10-member engineering team as part of Texas A&M's Sounding Rocketry Team Valor Program. Targeting an apogee of 12,000 feet, the rocket will carry an onboard camera to capture flight footage while collecting telemetry data for post-flight analysis.",
+    summary: "Development of a sounding rocket targeting an apogee of 10,000 feet, with an onboard camera and telemetry collection for post-flight analysis.",
+    overview: "HIRO is a sounding rocket being developed by a 10-member engineering team as part of Texas A&M's Sounding Rocketry Team Valor Program. Targeting an apogee of 10,000 feet, the rocket will carry an onboard camera to capture flight footage while collecting telemetry data for post-flight analysis.",
     development: "The project emphasizes engineering analysis, design justification, manufacturing, and testing through collaboration across four subteams: Structures, Avionics, Dynamics, and Recovery. Our team has completed the Preliminary Design Review (PDR) and is currently preparing for the Critical Design Review (CDR).",
     contribution: "As a member of the three-person Structures subteam, I collaborate on structural design, material selection, and composite manufacturing processes. My involvement includes epoxy selection, nose cone manufacturing planning, fin attachment evaluation, fiberglass layups, and engineering trade studies.",
     highlights: [
-      ["Target apogee", "12,000 ft"],
+      ["Target apogee", "10,000 ft"],
       ["Team size", "10 members"],
       ["Structures subteam", "3 members"]
     ],
